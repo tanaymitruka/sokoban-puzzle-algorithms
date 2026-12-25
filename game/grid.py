@@ -1,88 +1,113 @@
-#Stores a Tents Puzzle and its current state.
+#Stores the level and the gamestate of the game
 
-#Cell constants
-EMPTY = 0
-TREE = 1
-TENT = 2
-
-#Puzzle
-class Puzzle:
-    def __init__(self, rows, cols, trees, row_clues, col_clues):
+class Level:
+    def __init__(self, rows, cols, walls, goals, start_player, start_boxes):
         self.rows = rows
         self.cols = cols
-        self.trees = trees
-        self.row_clues = row_clues
-        self.col_clues = col_clues
-        self.trees_set = set(trees)
+        self.walls = walls                     #set of (r,c)
+        self.goals - goals                      #set of (r,c)
+        self.start_player = start_player        #(r,c)
+        self.start_boxes = start_boxes          #set of (r,c)
 
-    #Is r,c inside the grid?
-    def in_bounds(self, r, c):
-        if 0<=r<self.rows and 0<=c<self.cols:
+    def in_bounds(self, r,c):
+        return 0<=r<self.rows and 0<=c<self.cols
+
+    def is_goal(self, r, c):
+        return (r,c) in self.goals
+
+    def is_wall(self, r, c):
+
+        #Cells outside grid counts as walls
+        if not self.in_bounds(r, c):
             return True
-        return False
 
-    #Is a tree present at r,c?
-    def has_tree(self, r, c):
-        return (r,c) in self.trees_set 
+        return (r,c) in self.walls
 
-    def tree_neighbours(self, tree):
-        directions = [(-1,0), (1,0), (0,1), (0, -1)]    #Up, Down, Right, Left
-        neighbours = []
-        r,c = tree
-        for (dr,dc) in directions:
-            nr,nc = r+dr, c+dc
-            if self.in_bounds(nr,nc) and not self.has_tree(nr, nc):     #neighbour should be in the grid and should not contain a tree
-                neighbours.append((nr,nc))
 
-        return neighbours
+'''
+Level text format used:
+ "#" -> Walls       " " -> Floor        "." -> Goal
+ "$" -> Box         "*" -> Box on goal
+ "@" -> Player     "+" -> Player of goal
+'''
 
-#Change the state of the game as tents are palced/removed
-class GameState:
-    def __init__(self, puzzle):
-        self.puzzle = puzzle
-        self.tents = set()      #r,c postions
+def loal_level(lines):
+    rows = len(lines)
 
-    def place_tent(self, r, c):
-        self.tents.add((r,c))
+    cols = 0
+    for line in lines:
+        if len(lines)>cols:
+            cols = len(lines)
 
-    def remove_tent(self, r, c):
-        self.tents.remove((r,c))
+    walls = set()
+    boxes = set()
+    goals = set()
+    player = None
 
-    def has_tent(self, r, c):
-        return (r,c) in self.tents
+    for r in range (rows):
+        line = lines[r]
+        for c in range(len(line)):
+            ch = line[c]
+            if ch == "#":
+                walls.add((r,c))
+            if ch in ".*+":
+                goals.add((r,c))
+            if ch in "$*":
+                boxes.add((r,c))
+            if ch in "$@":
+                player = (r,c)
 
-    def row_count(self, r):
-        tents_in_row = 0
-        for  row, col in self.tents:
-            if row == r:
-                tents_in_row+=1
+    return Level(rows, cols, walls, goals, player, boxes)
 
-        return tents_in_row
 
-    def col_count(self, c):
-        tents_in_col = 0
-        for  row, col in self.tents:
-            if col == c:
-                tents_in_col+=1
+#Changes as the player moves
+class Gamestate:
+    def __init__(self, level):
+        self.level = level
+        self.player = level.start_player
+        self.boxes = set(level.start_boxes)     #Creating a copy to not modify the orginal set
 
-        return tents_in_col
+    def has_box(self, r, c):
+        return (r,c) in self.boxes
+
+    def move_player(self, r, c):
+        self.player = (r,c)
+
+    def move_box(self, old, new):
+        self.boxes.remove(old)
+        self.boxes.add(new)
 
     def copy(self):
-        new_state = GameState(self.puzzle)
-        new_state.tents = self.tents.copy()
+        new_state = Gamestate(self.level)
+        new_state.player = self.player
+        new_state.boxes = set(self.boxes)
+
         return new_state
 
+    def key(self):
+        return (self.player, tuple(sorted(self.boxes)))
 
     def display(self):
-        for r in range(self.puzzle.rows):
-            line = []
-            for c in range(self.cols):
-                if self.puzzle.has_tree(r,c):
-                    line.append("T")
-                elif self.has_tent(r,c):
-                    line.append("^")
+        level = set(self.level)
+        for r in range(level.rows):
+            row = ""
+            for c in range(level.cols):
+                goal = level.is_goal(r,c)
+                if level.is_wall(r,c):
+                    row += "#"
+                elif self.has_box(r,c):
+                    if goal:
+                        row += "*"
+                    else:
+                        row += "$"
+                elif self.player == (r,c):
+                    if goal:
+                        row += "+"
+                    else:
+                        row += "@"
+                elif goal:
+                    row += "."
                 else:
-                    line.append("_")
+                    row += " "
 
-            print(" ".join(line)," ", self.puzzle.row_clues[r])
-        print(" ".join(str(x) for x in self.puzzle.col_clues))
+            print(row)

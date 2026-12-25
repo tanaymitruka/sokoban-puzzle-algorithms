@@ -1,66 +1,76 @@
-#Rule checking for the game
+'''
+Rules checking for the game
+Each Rule has its own function
+RULES:
+P1 -> Wall
+P2 -> Blocked Push
+p3 -> Deadlock
+'''
 
-def cell_taken(state, r, c):
-    if state.has_tent(r,c) or state.puzzle.has_tree(r,c):
-        return True
-    return False
+#P1 and P2 violation
+def first_violation(state, dr, dc):
+    level = state.level
+    r, c = state.player
+    nr, nc = r+dr, c+dc
 
-#Check for adjacent tents
-def adj_tents(state, r, c):
-    for dr in (-1,0,1):
-        for dc in (-1, 0, 1):
-            if dr==0 and dc == 0:
-                continue
-
-            nr, nc = r + dr, c + dc
-            if state.has_tent(nr, nc):
-                return True
-
-    return False
-
-def row_col_overflow(state, r, c):
-    row_full = state.row_count(r) + 1
-    col_full = state.col_count(c) + 1
-
-    return row_full>state.puzzle.row_clues[r] or col_full>state.puzzle.col_clues[c]
-
-def first_violation(state, r, c):
-    
-    if cell_taken(state, r, c):
+    #P1
+    if level.is_wall(nr, nc):
         return "P1"
 
-    if adj_tents(state, r, c):
-        return "P2"
+    #P2
+    if state.has_box(r,c):
+        br, bc = dr+nr, dc+nc       #Looking behind the box
 
-    if row_col_overflow(state, r, c):
-        return "P3"
+        if level.is_wall(r,c) or state.has_box(r,c):
+            return "P2"
 
     return None
 
-def is_solved(state):
-    p = state.puzzle
-    for r in range (p.rows):
-        
-        if p.row_clues[r] != state.row_count(r):
-            return False
+#P3
+def is_deadlock(state, r, c):
+    level = state.level
 
-    for c in range(p.cols):
-        if p.col_clues[c] != state.col_count(c):
-            return False
-
-    for (r,c) in state.tents:
-        if adj_tents(state, r,c):
-            return False
-
-    if len(state.tents) != len(p.trees):
+    #box on a goal -> safe
+    if level.is_goal(r,c):
         return False
 
-    for tree in p.trees:
-        found = False
-        for r, c in p.tree_neighbours(tree):
-            if state.has_tent(r, c):
-                found = True
-        if not found:
+    #box is cornered -> wall above/below AND left/right of a box
+    wall_up_down = level.is_wall(r-1,c) or level.is_wall(r+1,c)
+    wall_left_right = level.is_wall(r,c-1) or level.is_wall(r, c+1)
+
+    return wall_up_down and wall_left_right
+
+#Apply and undo move
+def apply_move(state, dr, dc):
+    old_player = state.player
+    nr = old_player[0] + dr
+    nc = old_player[1] + dc
+
+    box_from = None
+    box_to = None
+
+    if state.has_box(nr,nc):        #Pushing a box
+        box_from = (nr, nc)
+        box_to = (nr+dr, nc+dc)
+        state.move_box(box_from, box_to)
+
+    state.move_player(nr, nc)
+
+    return (old_player, box_from, box_to)   #Used if move is undone
+
+def undo_move(state, record):
+    old_player, box_from, box_to = record
+
+    if box_to is not None:                  #Making sure that the box was pushed
+        state.move_box(box_to, box_from)
+
+    state.move_player(old_player[0], old_player[1])
+
+
+def is_solved(state):
+
+    for (r,c) in state.boxes:
+        if not state.level.is_goal(r,c):        #The box is not on the goal? -> Game is not solved
             return False
 
     return True
