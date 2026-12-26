@@ -1,5 +1,5 @@
 '''
-Shared by every algorithm solver to reprt the same metrics in the same format.
+Shared by every algorithm solver to report the same metrics in the same format.
 '''
 
 import time
