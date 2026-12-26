@@ -18,10 +18,10 @@ def first_violation(state, dr, dc):
         return "P1"
 
     #P2
-    if state.has_box(r,c):
+    if state.has_box(nr,nc):
         br, bc = dr+nr, dc+nc       #Looking behind the box
 
-        if level.is_wall(r,c) or state.has_box(r,c):
+        if level.is_wall(br,bc) or state.has_box(br,bc):
             return "P2"
 
     return None

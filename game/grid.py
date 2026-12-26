@@ -5,7 +5,7 @@ class Level:
         self.rows = rows
         self.cols = cols
         self.walls = walls                     #set of (r,c)
-        self.goals - goals                      #set of (r,c)
+        self.goals = goals                      #set of (r,c)
         self.start_player = start_player        #(r,c)
         self.start_boxes = start_boxes          #set of (r,c)
 
@@ -28,16 +28,16 @@ class Level:
 Level text format used:
  "#" -> Walls       " " -> Floor        "." -> Goal
  "$" -> Box         "*" -> Box on goal
- "@" -> Player     "+" -> Player of goal
+ "@" -> Player     "+" -> Player on goal
 '''
 
-def loal_level(lines):
+def load_level(lines):
     rows = len(lines)
 
     cols = 0
     for line in lines:
-        if len(lines)>cols:
-            cols = len(lines)
+        if len(line)>cols:
+            cols = len(line)
 
     walls = set()
     boxes = set()
@@ -54,14 +54,14 @@ def loal_level(lines):
                 goals.add((r,c))
             if ch in "$*":
                 boxes.add((r,c))
-            if ch in "$@":
+            if ch in "@+":
                 player = (r,c)
 
     return Level(rows, cols, walls, goals, player, boxes)
 
 
 #Changes as the player moves
-class Gamestate:
+class GameState:
     def __init__(self, level):
         self.level = level
         self.player = level.start_player
@@ -78,7 +78,7 @@ class Gamestate:
         self.boxes.add(new)
 
     def copy(self):
-        new_state = Gamestate(self.level)
+        new_state = GameState(self.level)
         new_state.player = self.player
         new_state.boxes = set(self.boxes)
 
@@ -88,7 +88,7 @@ class Gamestate:
         return (self.player, tuple(sorted(self.boxes)))
 
     def display(self):
-        level = set(self.level)
+        level = self.level
         for r in range(level.rows):
             row = ""
             for c in range(level.cols):
