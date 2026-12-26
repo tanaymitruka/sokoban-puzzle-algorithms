@@ -19,7 +19,7 @@ def matching_lower_bound(state):
         return 0
 
     best_total = float("inf")
-    for goal_perm in itertools.permutations(goals, k):
+    for goal_perm in itertools.permutations(goals, k): # This allocates distinct goals
         total = 0
         for i in range(k):
             br, bc = boxes[i]
@@ -47,13 +47,13 @@ def solve(start_state):
 
     root = start_state.copy()
     h0 = matching_lower_bound(root)
-    counter = 0
+    counter = 0 # tie breaker  
 
     # Min-heap tuple: (f, h, g, tie_breaker, state, path)
     pq = [(h0, h0, 0, counter, root, [])]
     visited_best_g = {root.key(): 0}
 
-    best_cost = float("inf")
+    best_cost = float("inf") # upper bound
     best_path = None
 
     while pq:
