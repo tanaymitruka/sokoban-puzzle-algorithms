@@ -1,5 +1,5 @@
-import heapq
-import itertools
+import heapq # min heap
+import itertools # 1-1 matching
 
 from algorithms.common import DIRECTIONS, SearchStats
 from game.validator import first_violation, is_deadlock, apply_move, is_solved
