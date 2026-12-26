@@ -58,7 +58,7 @@ def possible_moves(state):
     return DIRECTIONS
 
 def lower_bound(state):
-    total = 0                           # Distance to the nearest goal, added up for all the boxes
+    total = 0               # Distance to the nearest goal, added up for all the boxes
     for (br, bc) in state.boxes:
         nearest = None
         for (gr, gc) in state.level.goals:
