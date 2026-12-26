@@ -48,8 +48,8 @@ class SearchStats:
 
         return {
             "Nodes generated": self.nodes_generated, "Nodes Pruned": self.nodes_pruned,
-            "Pruning Ratio": self.pruning_ratio,"Avergae Prune depth": avg_depth,
-            "Runtime": self.run_time
+            "Pruning Ratio": self.pruning_ratio(),"Average Prune depth": avg_depth,
+            "Runtime": self.run_time()
         }
 
 #Shared Helper
@@ -58,13 +58,15 @@ def possible_moves(state):
     return DIRECTIONS
 
 def lower_bound(state):
-    total = 0                           #Distance to the nearest goal, added up for all the boxes
+    total = 0                           # Distance to the nearest goal, added up for all the boxes
     for (br, bc) in state.boxes:
         nearest = None
-        for (gr,gc) in state.level.goals:
-            distance = abs(br-gr) + abs(bc-gc)
-            nearest = distance
+        for (gr, gc) in state.level.goals:
+            distance = abs(br - gr) + abs(bc - gc)
+            if nearest is None or distance < nearest:   # Fixed: keep minimum distance
+                nearest = distance
 
-        total += nearest
+        if nearest is not None:
+            total += nearest
 
     return total
