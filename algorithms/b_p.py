@@ -1,4 +1,4 @@
-from game.grid import GameState
+6from game.grid import GameState
 from game.validator import first_violation, is_solved, apply_move, undo_move
 from common import SearchStats, possible_moves
 
@@ -79,4 +79,4 @@ def dfs(state, depth, path, stats, max_depth, node_lim, visited):
             path.pop()
             undo_move(state, record)
 
-    return false
+    return False
