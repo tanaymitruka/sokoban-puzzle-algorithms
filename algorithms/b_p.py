@@ -79,4 +79,4 @@ def dfs(state, depth, path, stats, max_depth, node_lim, visited):
             path.pop()
             undo_move(state, record)
 
-    return False
+    return false
