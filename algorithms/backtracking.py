@@ -1,5 +1,5 @@
 from game.grid import GameState
-from game.validator import first_violation, is_deadlock, is_solved, apply_move, undo_move
+from game.validator import first_violation, is_solved, apply_move, undo_move
 from common import SearchStats, possible_moves
 
 NODE_LIMIT = 200000
