@@ -1,4 +1,4 @@
-6from game.grid import GameState
+from game.grid import GameState
 from game.validator import first_violation, is_solved, apply_move, undo_move
 from common import SearchStats, possible_moves
 
