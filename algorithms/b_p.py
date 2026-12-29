@@ -1,12 +1,12 @@
 from algorithms.common import DIRECTIONS, SearchStats
 from game.grid import GameState
 from game.validator import first_violation, is_deadlock, apply_move, is_solved
-
+import sys
 
 NODE_LIMIT = 200000
 
-
 def solve(level, node_limit=NODE_LIMIT):
+    sys.setrecursionlimit(100000)               #To avoid hitting the recursion depth error in python
 
     stats = SearchStats()
     stats.start()
