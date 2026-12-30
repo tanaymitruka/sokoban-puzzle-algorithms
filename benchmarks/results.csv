@@ -1,0 +1,149 @@
+group,level,algorithm,status,length,generated,illegal,pruned,ratio,ms
+Hand-made levels,Level 1,Backtracking, no pruning,solved,1,5,3,0,0.0,0.06489599763881415
+Hand-made levels,Level 2,Backtracking, no pruning,solved,4,200,36,0,0.0,0.26563899882603437
+Hand-made levels,Level 3,Backtracking, no pruning,solved,8,20520,3987,0,0.0,27.053936995798722
+Hand-made levels,Level 4,Backtracking, no pruning,node limit,,200017,48627,0,0.0,197.8366039984394
+Hand-made levels,Level 5,Backtracking, no pruning,solved,16,31557,7735,0,0.0,30.589632006012835
+Hand-made levels,Level 6,Backtracking, no pruning,node limit,,200033,47301,0,0.0,193.13244300428778
+Hand-made levels,Unsolvable,Backtracking, no pruning,no solution,,26257,13128,0,0.0,20.244458006345667
+Hand-made levels,Level 1,Backtracking, with pruning,solved,1,5,3,0,0.0,0.023204003809951246
+Hand-made levels,Level 2,Backtracking, with pruning,solved,20,862,205,432,0.5011600928074246,1.2345099967205897
+Hand-made levels,Level 3,Backtracking, with pruning,solved,124,1462,377,662,0.4528043775649795,1.9981699879281223
+Hand-made levels,Level 4,Backtracking, with pruning,solved,43,210,64,73,0.3476190476190476,0.3001629956997931
+Hand-made levels,Level 5,Backtracking, with pruning,solved,127,3587,1009,1625,0.4530248118204628,4.741486001876183
+Hand-made levels,Level 6,Backtracking, with pruning,solved,348,12616,4197,5121,0.4059131261889664,20.75007199891843
+Hand-made levels,Unsolvable,Backtracking, with pruning,no solution,,21,10,6,0.2857142857142857,0.030620009056292474
+Hand-made levels,Level 1,B&B regular,solved,1,5,3,0,0.0,0.025518005713820457
+Hand-made levels,Level 2,B&B regular,solved,4,29,5,13,0.4482758620689655,0.0851809891173616
+Hand-made levels,Level 3,B&B regular,solved,8,127,29,53,0.41732283464566927,0.4035689926240593
+Hand-made levels,Level 4,B&B regular,solved,17,2155,727,842,0.39071925754060327,4.49936201039236
+Hand-made levels,Level 5,B&B regular,solved,10,405,120,161,0.39753086419753086,1.1003160034306347
+Hand-made levels,Level 6,B&B regular,solved,20,12590,4220,4870,0.3868149324861001,32.48461100156419
+Hand-made levels,Unsolvable,B&B regular,no solution,,61,30,16,0.26229508196721313,0.08610800432506949
+Hand-made levels,Level 1,B&B 1-to-1 matching,solved,1,5,3,0,0.0,0.02632800897117704
+Hand-made levels,Level 2,B&B 1-to-1 matching,solved,4,29,5,13,0.4482758620689655,0.09766899165697396
+Hand-made levels,Level 3,B&B 1-to-1 matching,solved,8,110,27,46,0.41818181818181815,0.3394989907974377
+Hand-made levels,Level 4,B&B 1-to-1 matching,solved,17,1561,508,633,0.40550928891736066,3.3226070081582293
+Hand-made levels,Level 5,B&B 1-to-1 matching,solved,10,402,118,163,0.4054726368159204,1.0571899911155924
+Hand-made levels,Level 6,B&B 1-to-1 matching,solved,20,6841,2214,2766,0.40432685279929836,20.272255002055317
+Hand-made levels,Unsolvable,B&B 1-to-1 matching,no solution,,21,10,6,0.2857142857142857,0.0664020044496283
+Generated 6x6, 1 box, 8 steps,seed 0,Backtracking, no pruning,solved,1,3,1,0,0.0,0.005962996510788798
+Generated 6x6, 1 box, 8 steps,seed 1,Backtracking, no pruning,solved,8,90,18,0,0.0,0.08722599886823446
+Generated 6x6, 1 box, 8 steps,seed 2,Backtracking, no pruning,solved,8,14,4,0,0.0,0.01122801040764898
+Generated 6x6, 1 box, 8 steps,seed 3,Backtracking, no pruning,solved,7,26,5,0,0.0,0.021257001208141446
+Generated 6x6, 1 box, 8 steps,seed 4,Backtracking, no pruning,solved,8,15,4,0,0.0,0.011449999874457717
+Generated 6x6, 1 box, 8 steps,seed 5,Backtracking, no pruning,solved,8,90,18,0,0.0,0.07635999645572156
+Generated 6x6, 1 box, 8 steps,seed 6,Backtracking, no pruning,solved,7,937,186,0,0.0,0.8127610053634271
+Generated 6x6, 1 box, 8 steps,seed 7,Backtracking, no pruning,solved,8,95,17,0,0.0,0.0835270038805902
+Generated 6x6, 1 box, 8 steps,seed 8,Backtracking, no pruning,solved,7,89,15,0,0.0,0.07431099948007613
+Generated 6x6, 1 box, 8 steps,seed 9,Backtracking, no pruning,solved,8,70,17,0,0.0,0.06004799797665328
+Generated 6x6, 1 box, 8 steps,seed 0,Backtracking, with pruning,solved,1,3,1,0,0.0,0.008771996363066137
+Generated 6x6, 1 box, 8 steps,seed 1,Backtracking, with pruning,solved,2,57,14,27,0.47368421052631576,0.116020004497841
+Generated 6x6, 1 box, 8 steps,seed 2,Backtracking, with pruning,solved,2,5,1,1,0.2,0.008768998668529093
+Generated 6x6, 1 box, 8 steps,seed 3,Backtracking, with pruning,solved,29,602,161,277,0.4601328903654485,0.7298439886653796
+Generated 6x6, 1 box, 8 steps,seed 4,Backtracking, with pruning,solved,28,351,94,156,0.4444444444444444,0.4599759995471686
+Generated 6x6, 1 box, 8 steps,seed 5,Backtracking, with pruning,solved,2,57,14,27,0.47368421052631576,0.0702199904480949
+Generated 6x6, 1 box, 8 steps,seed 6,Backtracking, with pruning,solved,11,43,9,18,0.4186046511627907,0.05580899596679956
+Generated 6x6, 1 box, 8 steps,seed 7,Backtracking, with pruning,solved,10,162,43,73,0.4506172839506173,0.19329799397382885
+Generated 6x6, 1 box, 8 steps,seed 8,Backtracking, with pruning,solved,1,120,32,57,0.475,0.14193500101100653
+Generated 6x6, 1 box, 8 steps,seed 9,Backtracking, with pruning,solved,14,275,71,128,0.46545454545454545,0.3826809988822788
+Generated 6x6, 1 box, 8 steps,seed 0,B&B regular,solved,1,4,2,0,0.0,0.014422010281123221
+Generated 6x6, 1 box, 8 steps,seed 1,B&B regular,solved,2,10,4,2,0.2,0.024100998416543007
+Generated 6x6, 1 box, 8 steps,seed 2,B&B regular,solved,2,7,3,1,0.14285714285714285,0.015411991626024246
+Generated 6x6, 1 box, 8 steps,seed 3,B&B regular,solved,1,2,0,0,0.0,0.010830990504473448
+Generated 6x6, 1 box, 8 steps,seed 4,B&B regular,solved,2,7,3,1,0.14285714285714285,0.014969991752877831
+Generated 6x6, 1 box, 8 steps,seed 5,B&B regular,solved,2,10,4,2,0.2,0.020350998966023326
+Generated 6x6, 1 box, 8 steps,seed 6,B&B regular,solved,5,60,16,28,0.4666666666666667,0.08849000732880086
+Generated 6x6, 1 box, 8 steps,seed 7,B&B regular,solved,2,13,4,4,0.3076923076923077,0.028950002160854638
+Generated 6x6, 1 box, 8 steps,seed 8,B&B regular,solved,1,3,1,0,0.0,0.010129006113857031
+Generated 6x6, 1 box, 8 steps,seed 9,B&B regular,solved,2,10,4,2,0.2,0.020938998204655945
+Generated 6x6, 1 box, 8 steps,seed 0,B&B 1-to-1 matching,solved,1,4,2,0,0.0,0.014424993423745036
+Generated 6x6, 1 box, 8 steps,seed 1,B&B 1-to-1 matching,solved,2,10,4,2,0.2,0.02712299465201795
+Generated 6x6, 1 box, 8 steps,seed 2,B&B 1-to-1 matching,solved,2,7,3,1,0.14285714285714285,0.01959099608939141
+Generated 6x6, 1 box, 8 steps,seed 3,B&B 1-to-1 matching,solved,1,2,0,0,0.0,0.013730998034588993
+Generated 6x6, 1 box, 8 steps,seed 4,B&B 1-to-1 matching,solved,2,7,3,1,0.14285714285714285,0.018077000277116895
+Generated 6x6, 1 box, 8 steps,seed 5,B&B 1-to-1 matching,solved,2,10,4,2,0.2,0.02466500154696405
+Generated 6x6, 1 box, 8 steps,seed 6,B&B 1-to-1 matching,solved,5,61,16,29,0.47540983606557374,0.09948300430551171
+Generated 6x6, 1 box, 8 steps,seed 7,B&B 1-to-1 matching,solved,2,13,4,4,0.3076923076923077,0.03586598904803395
+Generated 6x6, 1 box, 8 steps,seed 8,B&B 1-to-1 matching,solved,1,3,1,0,0.0,0.012151998816989362
+Generated 6x6, 1 box, 8 steps,seed 9,B&B 1-to-1 matching,solved,2,10,4,2,0.2,0.026376001187600195
+Generated 6x6, 2 boxes, 10 steps,seed 0,Backtracking, no pruning,solved,10,92,23,0,0.0,0.11249299859628081
+Generated 6x6, 2 boxes, 10 steps,seed 1,Backtracking, no pruning,solved,9,449,91,0,0.0,0.47916801122482866
+Generated 6x6, 2 boxes, 10 steps,seed 2,Backtracking, no pruning,solved,10,771,183,0,0.0,0.7810200040694326
+Generated 6x6, 2 boxes, 10 steps,seed 3,Backtracking, no pruning,solved,10,37,10,0,0.0,0.035200995625928044
+Generated 6x6, 2 boxes, 10 steps,seed 4,Backtracking, no pruning,solved,9,16748,4043,0,0.0,27.889117001905106
+Generated 6x6, 2 boxes, 10 steps,seed 5,Backtracking, no pruning,solved,9,2669,633,0,0.0,6.0804459935752675
+Generated 6x6, 2 boxes, 10 steps,seed 6,Backtracking, no pruning,solved,9,277,70,0,0.0,0.388656000723131
+Generated 6x6, 2 boxes, 10 steps,seed 7,Backtracking, no pruning,solved,9,227,53,0,0.0,0.1984269911190495
+Generated 6x6, 2 boxes, 10 steps,seed 8,Backtracking, no pruning,solved,9,29207,6838,0,0.0,36.90634499071166
+Generated 6x6, 2 boxes, 10 steps,seed 9,Backtracking, no pruning,solved,10,403,99,0,0.0,0.39539999852422625
+Generated 6x6, 2 boxes, 10 steps,seed 0,Backtracking, with pruning,solved,32,504,142,220,0.4365079365079365,0.6933039985597134
+Generated 6x6, 2 boxes, 10 steps,seed 1,Backtracking, with pruning,solved,49,889,251,392,0.4409448818897638,1.1959219991695136
+Generated 6x6, 2 boxes, 10 steps,seed 2,Backtracking, with pruning,solved,66,367,103,141,0.38419618528610355,0.49130700062960386
+Generated 6x6, 2 boxes, 10 steps,seed 3,Backtracking, with pruning,solved,6,111,30,50,0.45045045045045046,0.14369699056260288
+Generated 6x6, 2 boxes, 10 steps,seed 4,Backtracking, with pruning,solved,47,2391,682,1088,0.45503973232956924,3.517452991218306
+Generated 6x6, 2 boxes, 10 steps,seed 5,Backtracking, with pruning,solved,39,411,113,177,0.4306569343065693,0.5871259927516803
+Generated 6x6, 2 boxes, 10 steps,seed 6,Backtracking, with pruning,solved,71,1236,352,543,0.4393203883495146,1.6060610068961978
+Generated 6x6, 2 boxes, 10 steps,seed 7,Backtracking, with pruning,solved,7,16,5,3,0.1875,0.02514099469408393
+Generated 6x6, 2 boxes, 10 steps,seed 8,Backtracking, with pruning,solved,22,80,22,27,0.3375,0.11092900240328163
+Generated 6x6, 2 boxes, 10 steps,seed 9,Backtracking, with pruning,solved,6,97,25,44,0.4536082474226804,0.13371900422498584
+Generated 6x6, 2 boxes, 10 steps,seed 0,B&B regular,solved,4,15,6,3,0.2,0.05493100616149604
+Generated 6x6, 2 boxes, 10 steps,seed 1,B&B regular,solved,5,54,14,19,0.35185185185185186,0.1720730069791898
+Generated 6x6, 2 boxes, 10 steps,seed 2,B&B regular,solved,6,80,24,30,0.375,0.18201000057160854
+Generated 6x6, 2 boxes, 10 steps,seed 3,B&B regular,solved,6,84,26,33,0.39285714285714285,0.16931199934333563
+Generated 6x6, 2 boxes, 10 steps,seed 4,B&B regular,solved,7,82,27,26,0.3170731707317073,0.20957700326107442
+Generated 6x6, 2 boxes, 10 steps,seed 5,B&B regular,solved,5,53,16,21,0.39622641509433965,0.11031799658667296
+Generated 6x6, 2 boxes, 10 steps,seed 6,B&B regular,solved,5,17,7,3,0.17647058823529413,0.04881400673184544
+Generated 6x6, 2 boxes, 10 steps,seed 7,B&B regular,solved,5,62,18,24,0.3870967741935484,0.13862099149264395
+Generated 6x6, 2 boxes, 10 steps,seed 8,B&B regular,solved,7,109,33,46,0.42201834862385323,0.1920890063047409
+Generated 6x6, 2 boxes, 10 steps,seed 9,B&B regular,solved,6,51,15,21,0.4117647058823529,0.0968630047282204
+Generated 6x6, 2 boxes, 10 steps,seed 0,B&B 1-to-1 matching,solved,4,15,6,3,0.2,0.05928799510002136
+Generated 6x6, 2 boxes, 10 steps,seed 1,B&B 1-to-1 matching,solved,5,52,13,19,0.36538461538461536,0.19454100402072072
+Generated 6x6, 2 boxes, 10 steps,seed 2,B&B 1-to-1 matching,solved,6,56,18,20,0.35714285714285715,0.1556109928060323
+Generated 6x6, 2 boxes, 10 steps,seed 3,B&B 1-to-1 matching,solved,6,84,26,33,0.39285714285714285,0.20286699873395264
+Generated 6x6, 2 boxes, 10 steps,seed 4,B&B 1-to-1 matching,solved,7,80,26,26,0.325,0.25813600223045796
+Generated 6x6, 2 boxes, 10 steps,seed 5,B&B 1-to-1 matching,solved,5,53,15,23,0.4339622641509434,0.11902098776772618
+Generated 6x6, 2 boxes, 10 steps,seed 6,B&B 1-to-1 matching,solved,5,17,7,3,0.17647058823529413,0.06633400334976614
+Generated 6x6, 2 boxes, 10 steps,seed 7,B&B 1-to-1 matching,solved,5,63,17,27,0.42857142857142855,0.15773701306898147
+Generated 6x6, 2 boxes, 10 steps,seed 8,B&B 1-to-1 matching,solved,7,108,31,48,0.4444444444444444,0.21924899192526937
+Generated 6x6, 2 boxes, 10 steps,seed 9,B&B 1-to-1 matching,solved,6,53,15,23,0.4339622641509434,0.1529099972685799
+Generated 7x7, 3 boxes, 12 steps,seed 0,Backtracking, no pruning,solved,12,4967,743,0,0.0,5.139628992765211
+Generated 7x7, 3 boxes, 12 steps,seed 1,Backtracking, no pruning,solved,12,78462,12958,0,0.0,89.09629299887456
+Generated 7x7, 3 boxes, 12 steps,seed 2,Backtracking, no pruning,solved,12,87212,14700,0,0.0,90.2282320021186
+Generated 7x7, 3 boxes, 12 steps,seed 5,Backtracking, no pruning,solved,11,3510,621,0,0.0,3.276172006735578
+Generated 7x7, 3 boxes, 12 steps,seed 6,Backtracking, no pruning,solved,12,19038,3197,0,0.0,17.799205001210794
+Generated 7x7, 3 boxes, 12 steps,seed 7,Backtracking, no pruning,solved,11,106924,17559,0,0.0,105.64086500380654
+Generated 7x7, 3 boxes, 12 steps,seed 8,Backtracking, no pruning,solved,11,523,104,0,0.0,0.48033900384325534
+Generated 7x7, 3 boxes, 12 steps,seed 9,Backtracking, no pruning,solved,12,5958,1128,0,0.0,5.622502998448908
+Generated 7x7, 3 boxes, 12 steps,seed 10,Backtracking, no pruning,solved,12,1238,194,0,0.0,1.1523770081112161
+Generated 7x7, 3 boxes, 12 steps,seed 11,Backtracking, no pruning,solved,11,1278,218,0,0.0,1.1844730033772066
+Generated 7x7, 3 boxes, 12 steps,seed 0,Backtracking, with pruning,solved,502,10618,2439,5282,0.4974571482388397,16.305276003549807
+Generated 7x7, 3 boxes, 12 steps,seed 1,Backtracking, with pruning,solved,145,26122,5978,13541,0.5183753158257407,39.09111699613277
+Generated 7x7, 3 boxes, 12 steps,seed 2,Backtracking, with pruning,solved,912,38119,8712,19430,0.5097195624229387,63.938150997273624
+Generated 7x7, 3 boxes, 12 steps,seed 5,Backtracking, with pruning,solved,315,5714,1285,2847,0.4982499124956248,9.85727400984615
+Generated 7x7, 3 boxes, 12 steps,seed 6,Backtracking, with pruning,solved,288,26445,6047,13643,0.515900926451125,46.285933000035584
+Generated 7x7, 3 boxes, 12 steps,seed 7,Backtracking, with pruning,solved,81,4148,922,2147,0.5175988428158148,5.793660006020218
+Generated 7x7, 3 boxes, 12 steps,seed 8,Backtracking, with pruning,solved,1057,103986,24048,53429,0.51380955128575,178.4807450021617
+Generated 7x7, 3 boxes, 12 steps,seed 9,Backtracking, with pruning,solved,939,70848,16295,36395,0.5137053974706414,131.7406390007818
+Generated 7x7, 3 boxes, 12 steps,seed 10,Backtracking, with pruning,solved,801,22064,5061,11096,0.5029006526468456,33.7231720041018
+Generated 7x7, 3 boxes, 12 steps,seed 11,Backtracking, with pruning,solved,541,7518,1768,3611,0.4803139132748071,22.94200200412888
+Generated 7x7, 3 boxes, 12 steps,seed 0,B&B regular,solved,8,58,16,21,0.3620689655172414,0.19811600213870406
+Generated 7x7, 3 boxes, 12 steps,seed 1,B&B regular,solved,7,66,16,23,0.3484848484848485,0.2518519904697314
+Generated 7x7, 3 boxes, 12 steps,seed 2,B&B regular,solved,8,176,44,75,0.42613636363636365,0.4709069908130914
+Generated 7x7, 3 boxes, 12 steps,seed 5,B&B regular,solved,7,101,26,41,0.40594059405940597,0.28466999356169254
+Generated 7x7, 3 boxes, 12 steps,seed 6,B&B regular,solved,5,35,11,9,0.2571428571428571,0.13802001194562763
+Generated 7x7, 3 boxes, 12 steps,seed 7,B&B regular,solved,7,61,18,19,0.3114754098360656,0.20917499205097556
+Generated 7x7, 3 boxes, 12 steps,seed 8,B&B regular,solved,5,9,2,1,0.1111111111111111,0.058268997236154974
+Generated 7x7, 3 boxes, 12 steps,seed 9,B&B regular,solved,8,72,16,28,0.3888888888888889,0.2502190036466345
+Generated 7x7, 3 boxes, 12 steps,seed 10,B&B regular,solved,5,50,8,23,0.46,0.1683200098341331
+Generated 7x7, 3 boxes, 12 steps,seed 11,B&B regular,solved,7,137,30,58,0.4233576642335766,0.42432299233041704
+Generated 7x7, 3 boxes, 12 steps,seed 0,B&B 1-to-1 matching,solved,8,58,16,21,0.3620689655172414,0.27961200976278633
+Generated 7x7, 3 boxes, 12 steps,seed 1,B&B 1-to-1 matching,solved,7,68,16,25,0.36764705882352944,0.3689949953695759
+Generated 7x7, 3 boxes, 12 steps,seed 2,B&B 1-to-1 matching,solved,8,169,43,72,0.4260355029585799,0.6261770031414926
+Generated 7x7, 3 boxes, 12 steps,seed 5,B&B 1-to-1 matching,solved,7,103,26,43,0.4174757281553398,0.3839150012936443
+Generated 7x7, 3 boxes, 12 steps,seed 6,B&B 1-to-1 matching,solved,5,36,11,11,0.3055555555555556,0.1864179939730093
+Generated 7x7, 3 boxes, 12 steps,seed 7,B&B 1-to-1 matching,solved,7,56,16,19,0.3392857142857143,0.2714189904509112
+Generated 7x7, 3 boxes, 12 steps,seed 8,B&B 1-to-1 matching,solved,5,9,2,1,0.1111111111111111,0.09174000297207385
+Generated 7x7, 3 boxes, 12 steps,seed 9,B&B 1-to-1 matching,solved,8,70,15,28,0.4,0.3405179886613041
+Generated 7x7, 3 boxes, 12 steps,seed 10,B&B 1-to-1 matching,solved,5,50,8,23,0.46,0.2467599988449365
+Generated 7x7, 3 boxes, 12 steps,seed 11,B&B 1-to-1 matching,solved,7,129,28,56,0.43410852713178294,0.5669169913744554

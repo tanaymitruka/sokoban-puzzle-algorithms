@@ -4,8 +4,9 @@ Pygame front end for the user mode
 
 import pygame
 from game.grid import load_level, GameState
-from game.validator import first_violation, apply_move, undo_move, is_solved
+from game.validator import first_violation,is_deadlock, apply_move, undo_move, is_solved
 from game.levels import LEVELS
+from game.generator import generate_level
 
 #Settings
 CELL = 64           #pixel size of one grid cell
@@ -35,8 +36,25 @@ TEXT = (255, 255, 255)
 
 #Game Window
 
+def generated_lines(level_number):
+    #Levels after the hand-made ones come from the generator.
+    #The seed is the level number, so restarting (R) gives the same level again.
+    seed = level_number
+    for attempt in range(20):               #the generator can fail now and then, try the next seed
+        lines, solution = generate_level(6, 6, 2, 10, seed=seed)
+        if lines is not None:
+            return lines
+        seed += 1
+    return LEVELS[-1]
+
+
 def new_state(level_number):
-    level = load_level(LEVELS[level_number])
+    if level_number < len(LEVELS):
+        lines = LEVELS[level_number]
+    else:
+        lines = generated_lines(level_number)
+
+    level = load_level(lines)
     state = GameState(level)
     return state
 
@@ -59,7 +77,6 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
-
             elif event.type == pygame.KEYDOWN:                  # Which key was pressed
                 if event.key in KEY_TO_MOVE and not solved:
                     dr, dc = KEY_TO_MOVE[event.key]
@@ -79,7 +96,7 @@ def main():
                     running = False
 
                 elif event.key == pygame.K_n and solved:
-                    level_number = (level_number + 1) % len(LEVELS)
+                    level_number +=1
                     state = new_state(level_number)
                     history = []
                     width = state.level.cols*CELL
